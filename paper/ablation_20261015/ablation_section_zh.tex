@@ -1,0 +1,20 @@
+% Chinese manuscript fragment. The parent document should support Chinese and
+% load booktabs and graphicx. Compile from the repository root, or adjust paths.
+\subsection{消融实验}
+
+为考察结构选择、评分蒸馏与关联加权的作用，我们在Cora和PubMed的有文本、无原始文本版本，以及CiteSeer和Coauthor-DBLP的无原始文本版本上开展组件消融。同一数据集的各变体共享节点特征、分类器配置、数据划分和模型初始化种子，均依据验证集表现选择模型，并进行30次配对运行。涉及大模型的变体复用各数据集已缓存的400条关联评分。完整方法采用该消融协议下的配对结果。
+
+除完整方法（Full）外，设置五个对照：HGNN保留原始超图；Random在候选集合内随机替换新增关联的位置，同时保持每条超边的新增关联数量及权重集合；Shuffled打乱大模型评分与候选关联的对应关系，再拟合岭回归；Direct仅使用已有大模型评分调整关联，不向未评分候选外推；Uniform保留完整方法选中的新增关联，将其权重统一设为冻结配置中的新增关联强度参数。
+
+表~\ref{tab:ablation}显示，Full在六个设置下均取得高于同配置HGNN的平均Accuracy，增幅为0.13--0.49个百分点。相对于Direct，Full的提升为0.11--0.41个百分点。Direct仅产生109--191个新增关联，而Full产生4,558--44,699个，表明评分外推显著扩大了结构调整的覆盖范围。不过，该对照同时改变了评分方式和关联数量，因此不能将全部性能差异单独归因于岭回归的预测质量。
+
+Random与Shuffled进一步考察收益是否来自有针对性的关联评分。图~\ref{fig:ablation-effects}中，Full相对这两类对照的全部逐项95\%区间均包含零；在PubMed上，相应对照的均值还与Full接近或略高。这说明当前结果尚未明确区分真实评分对应关系带来的收益与候选补边本身的作用。权重设计的效果同样具有数据集差异：Full在Cora有文本和无原始文本设置下分别高于Uniform约0.19和0.20个百分点，但Uniform在CiteSeer和Coauthor-DBLP上取得更高均值。因而，现有消融支持完整流程相对HGNN的平均性能改善，但对大模型评分及置信度加权的独立贡献仍需作审慎解释。
+
+\input{paper/ablation_20261015/ablation_table.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{paper/ablation_20261015/ablation_paired_effects.pdf}
+\caption{完整方法相对于各对照的配对Accuracy差值。圆点为30次配对运行的平均差值$\Delta=\mathrm{Acc}_{\mathrm{Full}}-\mathrm{Acc}_{\mathrm{control}}$，横线为逐项95\%配对$t$区间；正值表示完整方法更高。区间描述固定数据与配置下的运行差异，未作多重比较校正。各变体定义见正文。}
+\label{fig:ablation-effects}
+\end{figure*}

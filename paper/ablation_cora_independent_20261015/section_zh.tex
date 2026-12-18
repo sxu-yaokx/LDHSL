@@ -1,0 +1,27 @@
+% Generated manuscript fragment; requires Chinese support, amsmath, booktabs, graphicx.
+% Compile from the repository root, or adjust the input paths below.
+\subsection{独立相似度对照}
+
+为检验蒸馏评分相对于特征相似度构图的额外作用，我们补充独立的Cosine-HGNN对照。在相同候选集合中，该对照仅使用节点表示$z_v$与超边质心$c_e$的余弦相似度$s_{ve}=\max\{0,\cos(z_v,c_e)\}$，不读取大模型评分，也不继承Full的关联数量或权重：
+\begin{equation}
+w_{ve}=\begin{cases}
+1,&(v,e)\in\mathcal I_0,\\
+\alpha s_{ve},&v\in\mathrm{TopK}_e(s),\\
+0,&\text{otherwise},
+\end{cases}
+\label{eq:independent-cosine}
+\end{equation}
+其中$\mathcal I_0$为原始关联集合，$\alpha$控制新增关联的权重强度，$\mathrm{TopK}_e$仅在超边$e$的非原始候选关联中选择。
+
+两方法共享固定HGNN骨干，均在预先规定的12组结构配置中依据10次验证运行选择参数，冻结配置后进行30次配对评估。Cora-T使用10个划分、每划分3次初始化，Cora-N使用同一官方划分上的30次初始化。本实验未新增API调用；Full仅复用缓存评分，预算对齐仅针对本次结构搜索。
+
+如表~\ref{tab:independent-cosine}所示，Cora-T上Full和Cosine-HGNN分别为82.81\%和82.65\%，差值为+0.155个百分点（逐项95\%配对区间$[-0.050,0.359]$，Holm校正后$p=0.265$）；Cora-N上Full和Cosine-HGNN分别为82.25\%和82.18\%，差值为+0.067个百分点（逐项95\%配对区间$[-0.038,0.171]$，Holm校正后$p=0.265$）。在Cora-T和Cora-N上，当前固定骨干与搜索范围内的结果尚不足以确认蒸馏评分相对于独立相似度构图的统计优势，但未达到显著性也不意味着两种方法等价。
+
+\input{paper/ablation_cora_independent_20261015/table.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{paper/ablation_cora_independent_20261015/paired_effects.pdf}
+\caption{独立余弦对照的配对Accuracy差值。圆点为$\mathrm{Acc}_{\mathrm{Full}}-\mathrm{Acc}_{\mathrm{Cosine}}$的30次运行均值，横线为未经多重比较校正的逐项95\%配对$t$区间；正值表示Full更高。正文的$p$值对两个数据集的比较进行Holm校正。}
+\label{fig:independent-cosine}
+\end{figure}

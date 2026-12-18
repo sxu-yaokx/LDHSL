@@ -1,0 +1,20 @@
+% Chinese manuscript fragment. Requires Chinese support, booktabs, graphicx.
+% Compile from the repository root, or adjust the input/graphics paths.
+\subsection{消融实验}
+
+我们选取Cora-T和Cora-N作为有原始文本和无原始文本场景的代表，考察结构选择、评分蒸馏与关联加权的作用。各设置内所有变体共享节点特征、分类器超参数、数据划分与初始化种子，依据验证集表现选择模型，并进行30次配对运行。涉及大模型的变体均复用已缓存的400条关联评分。
+
+除完整方法（Full）外，设置五个对照：HGNN保留原始超图；Random随机替换新增关联的位置，同时保持每条超边的新增关联数量和权重集合；Shuffled打乱大模型评分与候选关联的对应关系后重新拟合岭回归；Direct仅利用已缓存的大模型评分，不对未评分候选进行外推；Uniform保留Full选择的关联，将新增权重统一设为冻结配置中的新增关联强度参数。
+
+表~\ref{tab:ablation}显示，Full在Cora-T和Cora-N上分别取得82.63\%和82.24\%的Accuracy，均为各变体中的最高均值。相对于同配置HGNN，两者分别提高0.13和0.16个百分点；相对于Direct，分别提高0.16和0.23个百分点。Full将新增关联数量由Direct的109和155分别扩展至4,606和4,558，因此该对照反映的是评分外推与结构覆盖范围共同变化后的效果，不能单独识别岭回归预测质量的贡献。
+
+Full相对Uniform的平均优势分别为0.19和0.20个百分点，说明评分加权配置在这两个设置下获得了更高准确率；由于该对照未匹配新增权重总量，差异不能完全归因于权重分配方式。图~\ref{fig:ablation-cora-effects}进一步表明，Full相对Random和Shuffled的差值区间均包含零。因而，当前实验支持完整方法的平均性能优势，但尚不足以确定大模型评分对应关系相对于随机补边的独立收益。
+
+\input{paper/ablation_cora_20261015/ablation_table.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{paper/ablation_cora_20261015/ablation_paired_effects.pdf}
+\caption{Cora-T与Cora-N上的配对消融比较。圆点表示30次配对运行的平均Accuracy差值$\Delta=\mathrm{Acc}_{\mathrm{Full}}-\mathrm{Acc}_{\mathrm{control}}$，横线为逐项95\%配对$t$区间；正值表示Full更高。区间描述固定数据与配置下的运行差异，未经多重比较校正。}
+\label{fig:ablation-cora-effects}
+\end{figure*}

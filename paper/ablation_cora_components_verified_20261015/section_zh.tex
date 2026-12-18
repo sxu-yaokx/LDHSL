@@ -1,0 +1,23 @@
+% Generated manuscript fragment. Requires Chinese support, booktabs, graphicx.
+% Compile from the repository root, or adjust the paths below.
+\subsection{消融实验}
+
+我们在Cora-T与Cora-N上固定Full的候选集合、HGNN配置、数据划分和初始化，进行30次配对运行。w/o LLM以同400条候选的余弦分数替换教师监督，保留岭回归；w/o Distillation取消评分外推；w/o Relative Weight将每条超边的新增权重取均值，保留关联位置、数量和逐边总量。HGNN使用原始结构。
+
+表~\ref{tab:component-ablation}中，Full的Accuracy分别为82.63\%和82.24\%。在Cora-N上，Full相对HGNN和w/o Distillation的差值分别为+0.160和+0.230个百分点（Holm校正$p=0.0383$和$p=0.0015$）。两项增益均达到统计显著，支持冻结设置下的结构增强，以及评分外推、关联覆盖和结构密度变化的联合收益；但尚不足以将收益归因于大模型独有能力。相应增益在Cora-T上未获得同等统计支持。
+
+在Cora-T与Cora-N上，Full相对w/o LLM的差值为+0.045和+0.020个百分点（Holm校正$p=1.000$和$p=1.000$）；相对w/o Relative Weight为-0.011和+0.013个百分点。这四项比较经Holm校正后均不显著，尚不能确认大模型教师或边内相对加权的独立优势，亦不表示两者无效或与对照等价。
+
+Cora-T以10个划分内的三次初始化均值为统计单位，Cora-N以30次初始化为单位，对八项主要比较统一作Holm校正。固定阈值下的余弦教师干预同时受到分数尺度影响，不能代表无LLM方案的最佳潜力；取消外推也会缩小关联覆盖。此前30次运行层面的独立余弦等新增搜索预算对照未检出显著差异（两项Holm校正$p=0.265$）。既有测试集已被重复使用，结论仅限于当前数据与冻结设置。其余结构对照完整保留于补充表。
+
+\input{paper/ablation_cora_components_verified_20261015/table.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{paper/ablation_cora_components_verified_20261015/paired_effects.pdf}
+\caption{固定Full配置下的组件干预。圆点表示Full减去对照的平均Accuracy差值，横线为逐项、未经多重比较校正的95\%配对$t$区间；正值表示Full更高。Cora-T使用10个划分均值，Cora-N使用固定划分上的30次初始化。正文$p$值针对四个对照与两个数据集构成的八项比较统一进行Holm校正；区间不表示跨数据集泛化保证。}
+\label{fig:component-ablation}
+\end{figure*}
+
+% Put the following input in the supplementary/appendix section as appropriate.
+% \input{paper/ablation_cora_components_verified_20261015/supplementary_table.tex}

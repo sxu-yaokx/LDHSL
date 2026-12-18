@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\small
+\caption{扩展消融的审计验证集准确率（\%）。报告30次运行的均值$\pm$标准差；最优结果加粗，次优结果加下划线，按未舍入均值排序。教师、外推器及赋权分别干预，其余配置保持冻结。本表不报告测试集性能。}
+\label{tab:cora-extended-audit-ablation}
+\begin{tabular}{lcc}
+\toprule
+设置 & Cora-T & Cora-N \\
+\midrule
+\multicolumn{3}{l}{\textit{Reference}} \\
+Full (LLM + ridge) & $\underline{80.85 \pm 3.01}$ & $78.49 \pm 0.99$ \\
+HGNN & $79.91 \pm 2.73$ & $\underline{79.00 \pm 1.05}$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Extrapolator}} \\
+Direct LLM & $80.14 \pm 2.84$ & $\mathbf{79.01 \pm 1.05}$ \\
+LLM + kNN & $\mathbf{81.00 \pm 3.24}$ & $78.54 \pm 1.02$ \\
+LLM + ExtraTrees & $80.08 \pm 2.79$ & $78.53 \pm 0.89$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Teacher}} \\
+Random teacher & $80.27 \pm 2.98$ & $78.32 \pm 0.79$ \\
+Cosine teacher & $80.27 \pm 2.81$ & $78.69 \pm 0.95$ \\
+BM25 teacher & $79.77 \pm 2.84$ & -- \\
+\midrule
+\multicolumn{3}{l}{\textit{Weight}} \\
+Binary weights & $80.62 \pm 3.32$ & $76.05 \pm 0.33$ \\
+Random weights (matched) & $80.59 \pm 3.21$ & $78.48 \pm 1.00$ \\
+Mean weights (matched) & $80.63 \pm 2.92$ & $78.45 \pm 1.02$ \\
+\bottomrule
+\end{tabular}
+\end{table}

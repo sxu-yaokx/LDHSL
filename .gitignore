@@ -1,0 +1,164 @@
+# ========================
+# 模型权重与检查点（最关键的！）
+# ========================
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.h5
+*.pb
+*.tflite
+*.onnx
+*.safetensors
+checkpoints/
+models/
+saved_models/
+model_checkpoints/
+weights/
+best_model.pth
+model_final.pth
+last_checkpoint
+
+# ========================
+# 数据集（通常很大，通过脚本/文档说明获取方式）
+# ========================
+data/
+dataset/
+datasets/
+data/raw/
+data/processed/
+*.pkl
+*.npy
+*.npz
+*.parquet
+*.arrow
+*.csv
+*.jsonl
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# ========================
+# 日志与实验追踪
+# ========================
+logs/
+log_*.txt
+*.log
+runs/
+tensorboard/
+tb_logs/
+tensorboard_logs/
+wandb/
+mlruns/
+*.event.*
+
+# ========================
+# 训练输出与预测结果
+# ========================
+output/
+outputs/
+results/
+predictions/
+features/
+inference_out/
+save/
+tmp/
+temp/
+
+# ========================
+# Python 缓存与构建产物
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ========================
+# 虚拟环境
+# ========================
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# ========================
+# Jupyter Notebook
+# ========================
+.ipynb_checkpoints/
+*.ipynb~
+nbproject/
+ipython_config.py
+
+# ========================
+# 环境与密钥（防泄露！）
+# ========================
+.env
+.env.local
+.env.production
+.secret
+secrets.json
+config/secrets.yaml
+*.pem
+*.key
+
+# ========================
+# IDE 与编辑器
+# ========================
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+*.iws
+*.ipr
+*.swp
+*.swo
+*~
+*#
+\#*#
+
+# ========================
+# 操作系统文件
+# ========================
+.DS_Store
+.DS_Store?
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ========================
+# 其他
+# ========================
+*.bak
+*.backup
+*.orig
+.dockerenv
+Dockerfile.local

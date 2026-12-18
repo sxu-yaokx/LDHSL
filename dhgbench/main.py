@@ -10,6 +10,8 @@ from lib_dataset.data_perturbation import perturbation
 
 if __name__ == '__main__':
 
+# python main.py --dname=cora --task_type=node_cls --method=HGNN --is_default=True
+
     args = parameter_parser() 
     args = method_config(args) 
     args = set_task_args(args) 

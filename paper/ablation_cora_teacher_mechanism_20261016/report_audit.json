@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "source": "E:\\LRQ\\workspace\\DHG-Bench-LLM\\outputs\\cora_teacher_mechanism_ablation_20261016\\comparison_summary.json",
+  "source_sha256_before": "f2c639420f7c772894de6bcfd0c82621ec3f5e78733eb90d870ea48aa5d423a8",
+  "source_sha256_after": "f2c639420f7c772894de6bcfd0c82621ec3f5e78733eb90d870ea48aa5d423a8",
+  "script_sha256": "b8d4096211cf4bb4888d6c8793433779a245ad7af5348dd9f480c6aea922647f",
+  "read_only_source": true,
+  "api_calls": 0,
+  "model_downloads": 0,
+  "training_runs_this_script": 0,
+  "statistical_validation": "all groups and ten effects recomputed",
+  "independent_test": false,
+  "sentence_teacher": "not included: no verified clean local encoder",
+  "population_sd_not_ci": true,
+  "holm_family_size": 10,
+  "output_sha256": {
+    "budget_curve.pdf": "31c61e32a693e3865745b52cffde479f7d4a28401ee7b382c207a8bb01812b6a",
+    "budget_curve.png": "e30b46b690be779ecf9e969c817fb5d96fa4f12ad8875b565d34f893d6d134ee",
+    "budget_curve.svg": "7ebd9741572ed714aa608bb7bd13cb76c3f9d677263a0df9cf5a7444a38621ae",
+    "figure_captions.tex": "d892778b647c1ce965e6506d86401d1d8abbc17998d84545160beca0652972e7",
+    "matched400_table.tex": "c3fdc693266a686a3239e149d542008db490daaa6ba8e2f7de2c2465d1214f07",
+    "matched_effects.pdf": "26a313ed305f07701aed618ef07a9b71c141fd8f13ed61726969e73ce72db862",
+    "matched_effects.png": "86767eb02aa20761aaad21a6ca68113acd0aeed30f731966b7466820589322e1",
+    "matched_effects.svg": "a2ee3e3aa9da4395d268b0498033493c242948084254ef207b479e6789baf9c3",
+    "normal400_table.tex": "c3d0db16dc182b3ea03ef6742dcc9f7c855a6237539c2ccd039ba07ec021594d",
+    "primary_stats.tex": "232b52408a9d63e4361718201b7c5b78777daba263b2ddaeea4beb3737f10ad7",
+    "section_zh.tex": "6edaeca72106eb40648c07dd1f213353de45c0e028e1ea009700f2b867b1e0cc",
+    "structure_diagnostics.tex": "774c5407cb76a34e05bc208845351f5f6460493462bd82c50ae414fbf267160d"
+  }
+}

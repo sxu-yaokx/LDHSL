@@ -1,0 +1,22 @@
+% Chinese manuscript fragment. Requires Chinese support, booktabs, graphicx.
+% Compile from the repository root, or adjust paths below.
+\subsection{消融实验}
+
+我们选取Cora-T和Cora-N作为有原始文本和无原始文本场景的代表，考察结构选择、评分蒸馏与关联加权的作用。各设置内的变体共享节点特征、分类器超参数、数据划分和初始化种子，并依据验证集表现选择模型。Cora-T使用10个划分、每个划分3次初始化；Cora-N使用同一官方划分上的30次初始化，均构成30次配对运行。
+
+除完整方法（Full）外，设置六个对照：HGNN使用原始超图；Random随机替换新增关联的位置，保持每条超边的新增数量和权重集合；Similarity在相同候选集合中按节点与超边质心的余弦相似度选边；Shuffled打乱大模型评分与候选关联的对应关系后重新拟合岭回归；Direct仅利用已缓存的大模型评分，不进行候选评分外推；Uniform保留Full选择的关联，将新增权重统一设为冻结配置中的新增关联强度参数。
+
+为隔离关联选择规则的作用，Similarity逐超边使用与Full完全一致的新增关联数量和权重集合，将较大权重依次分配给相似度较高的候选，并保持原始关联权重不变。其选边过程不使用大模型评分或类别标签，但预算及权重模板来自Full，因而属于条件匹配对照。新增对照沿用冻结配置，未进行参数搜索或新增API调用。
+
+表~\ref{tab:ablation}显示，Full在Cora-T和Cora-N上分别获得82.63\%和82.24\%的Accuracy，均为各变体中的最高均值；Similarity分别为82.48\%和82.20\%。按未舍入结果计算，Full相对Similarity的增益分别为0.147和0.037个百分点，逐项95\%配对区间分别为$[-0.019,0.312]$和$[-0.036,0.110]$；针对这两项新增比较进行Holm校正后，$p$值分别为0.161和0.313。两者所选新增关联的重合率分别为86.5\%和72.2\%。这些结果表明，在匹配补边数量和权重分布后，当前实验尚不能确认蒸馏评分相对于余弦排序的独立优势，也不能据此认定两种选择规则等价。
+
+Full相对Direct分别提高0.16和0.23个百分点，相对Uniform分别提高0.19和0.20个百分点。不过，Direct同时减少了关联覆盖范围，Uniform同时改变了新增权重总量；相对Random和Shuffled的差值区间也均包含零。因此，现有消融支持完整配置的平均性能改善，但尚不足以将收益独立归因于大模型判断、蒸馏预测或权重分配中的单一因素。
+
+\input{paper/ablation_cora_similarity_20261015/ablation_table.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{paper/ablation_cora_similarity_20261015/ablation_paired_effects.pdf}
+\caption{加入相似度匹配对照后的Cora消融比较。圆点表示30次配对运行的平均Accuracy差值$\Delta=\mathrm{Acc}_{\mathrm{Full}}-\mathrm{Acc}_{\mathrm{control}}$，横线为逐项95\%配对$t$区间，正值表示Full更高。图示区间未经多重比较校正，描述固定数据与配置下的运行差异。Similarity逐超边匹配Full的新增数量与权重集合，仅使用余弦相似度决定新增关联位置和权重排序。}
+\label{fig:ablation-cora-similarity}
+\end{figure*}

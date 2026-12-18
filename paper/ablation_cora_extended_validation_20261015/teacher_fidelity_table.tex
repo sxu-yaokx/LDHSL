@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\caption{按超边分组的五折折外评分拟合。以400条缓存的大模型评分为教师目标；RMSE、MAE越低越好，Spearman相关系数越高越好。该表衡量教师模仿能力，不衡量真实关联判断的正确率。}
+\begin{tabular}{llrrr}
+\toprule
+数据集 & 外推器 & RMSE & MAE & Spearman \\
+\midrule
+Cora-T & Ridge & 0.1585 & 0.1285 & 0.718 \\
+Cora-T & kNN & 0.1623 & 0.1299 & 0.696 \\
+Cora-T & ExtraTrees & 0.1596 & 0.1281 & 0.704 \\
+\midrule
+Cora-N & Ridge & 0.0866 & 0.0692 & 0.868 \\
+Cora-N & kNN & 0.0931 & 0.0734 & 0.832 \\
+Cora-N & ExtraTrees & 0.0899 & 0.0706 & 0.843 \\
+\bottomrule
+\end{tabular}
+\end{table}

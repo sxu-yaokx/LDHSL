@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\caption{全部10项预设主要比较：完整方法减去对照，差值单位为百分点。区间为未经多重校正的95\%配对$t$区间；$p_{\mathrm{Holm}}$统一校正普通与匹配两类比较。Cora-T使用10个划分均值，Cora-N使用固定划分的30次初始化；5次排列先在运行内平均，不作为独立样本。$d_z$为配对差值均值除以其样本标准差，退化情形不报告。}
+\label{tab:cora-teacher-primary}
+\begin{tabular}{lllrrrrr}
+\toprule
+数据集 & 模式 & 对照 & 差值 & 95\% CI & $d_z$ & $p$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+Cora-T & normal & Stratified shuffle & +0.078 & $[-0.162, 0.318]$ & 0.233 & 0.4793 & 1.0000 \\
+Cora-T & normal & Cosine teacher & +0.045 & $[-0.284, 0.375]$ & 0.098 & 0.7637 & 1.0000 \\
+Cora-T & normal & BM25 teacher & +0.090 & $[-0.213, 0.393]$ & 0.213 & 0.5176 & 1.0000 \\
+Cora-T & matched & Stratified shuffle & +0.119 & $[-0.162, 0.400]$ & 0.302 & 0.3643 & 1.0000 \\
+Cora-T & matched & Cosine teacher & +0.195 & $[-0.072, 0.462]$ & 0.522 & 0.1333 & 1.0000 \\
+Cora-T & matched & BM25 teacher & +0.003 & $[-0.112, 0.119]$ & 0.020 & 0.9509 & 1.0000 \\
+Cora-N & normal & Stratified shuffle & +0.029 & $[-0.052, 0.111]$ & 0.134 & 0.4682 & 1.0000 \\
+Cora-N & normal & Cosine teacher & +0.020 & $[-0.067, 0.107]$ & 0.085 & 0.6432 & 1.0000 \\
+Cora-N & matched & Stratified shuffle & +0.079 & $[0.003, 0.154]$ & 0.389 & 0.0419 & 0.4195 \\
+Cora-N & matched & Cosine teacher & +0.020 & $[-0.057, 0.097]$ & 0.096 & 0.6015 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}

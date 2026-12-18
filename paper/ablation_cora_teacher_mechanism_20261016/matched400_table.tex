@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\caption{400条评分下的结构预算匹配诊断：测试准确率（\%）。匹配对照保留完整方法的逐超边新增数量和权重多重集，仅改变候选关联排序与位置；完整方法一行与普通实验为同一参考，不重复训练。匹配对照不是独立无LLM流水线。报告30个配对运行汇总的均值与总体标准差（非置信区间）。打乱教师先在每个运行内对5次分层打乱取均值；低预算的3组固定嵌套子样本与初始化块配对，不分别估计两种方差。Cora-T含10个划分，每个划分3次初始化；Cora-N为同一官方划分的30次初始化。历史Cora评估数据及配置曾被使用，结果为条件性机制分析，非全新独立留出评估。}
+\label{tab:cora-teacher-matched}
+\begin{tabular}{lcc}
+\toprule
+设置 & Cora-T & Cora-N \\
+\midrule
+LLM + ridge & $82.63 \pm 0.96$ & $82.24 \pm 0.21$ \\
+Stratified shuffle & $82.51 \pm 0.83$ & $82.16 \pm 0.19$ \\
+Cosine teacher & $82.43 \pm 0.84$ & $82.22 \pm 0.20$ \\
+BM25 teacher & $82.63 \pm 0.91$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

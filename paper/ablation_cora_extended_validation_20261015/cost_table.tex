@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{审计验证集运行的观测计算成本。训练及逐轮验证时间不包含离线教师调用；每轮耗时为各次运行耗时除以实际早停轮数后取均值，不能替代固定轮数的公平速度基准。显存为记录的分配峰值，不等于显卡总占用。}
+\begin{tabular}{llrrrrr}
+\toprule
+数据集 & 方法 & 训练及验证(s) & 实测总时间(s) & 每轮(ms) & 前向(ms) & 峰值显存(MiB) \\
+\midrule
+Cora-T & Full (LLM + ridge) & 0.898 & 0.912 & 16.05 & 3.52 & 26.0 \\
+Cora-T & HGNN & 0.912 & 0.926 & 15.88 & 3.66 & 26.0 \\
+Cora-T & Direct LLM & 0.940 & 0.953 & 16.10 & 3.69 & 26.0 \\
+Cora-T & LLM + kNN & 1.019 & 1.033 & 16.68 & 3.82 & 26.0 \\
+Cora-T & LLM + ExtraTrees & 0.941 & 0.955 & 16.70 & 3.79 & 26.0 \\
+Cora-T & Random teacher & 0.954 & 0.968 & 16.57 & 3.87 & 26.0 \\
+Cora-T & Cosine teacher & 0.879 & 0.893 & 16.62 & 3.79 & 26.0 \\
+Cora-T & Binary weights & 0.939 & 0.953 & 16.64 & 3.79 & 26.0 \\
+Cora-T & Random weights (matched) & 0.944 & 0.958 & 16.60 & 3.82 & 26.0 \\
+Cora-T & Mean weights (matched) & 0.929 & 0.944 & 16.72 & 3.77 & 26.0 \\
+Cora-T & BM25 teacher & 0.903 & 0.917 & 16.59 & 3.84 & 26.0 \\
+\midrule
+Cora-N & Full (LLM + ridge) & 1.737 & 1.766 & 16.13 & 3.75 & 64.4 \\
+Cora-N & HGNN & 1.528 & 1.554 & 16.05 & 3.69 & 64.4 \\
+Cora-N & Direct LLM & 1.527 & 1.553 & 16.03 & 3.57 & 64.4 \\
+Cora-N & LLM + kNN & 1.731 & 1.759 & 16.07 & 3.58 & 64.4 \\
+Cora-N & LLM + ExtraTrees & 1.729 & 1.758 & 16.06 & 3.63 & 64.4 \\
+Cora-N & Random teacher & 1.746 & 1.774 & 16.07 & 3.64 & 64.4 \\
+Cora-N & Cosine teacher & 1.622 & 1.648 & 16.04 & 3.57 & 64.4 \\
+Cora-N & Binary weights & 1.219 & 1.247 & 16.00 & 3.71 & 64.4 \\
+Cora-N & Random weights (matched) & 1.728 & 1.756 & 16.05 & 3.63 & 64.4 \\
+Cora-N & Mean weights (matched) & 1.726 & 1.754 & 16.05 & 3.64 & 64.4 \\
+\bottomrule
+\end{tabular}
+\end{table*}

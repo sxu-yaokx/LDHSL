@@ -1,0 +1,10 @@
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{budget_curve.pdf}
+\caption{固定候选池和完整方法配置下的教师评分预算曲线。阴影为30个配对运行级汇总的均值$\pm$总体标准差，非置信区间；打乱教师先对5次排列取均值。3组低预算嵌套子样本与初始化块配对。虚线为HGNN参考。历史Cora数据上的条件性分析，不视为独立测试验证。}
+\label{fig:cora-teacher-budget}
+\end{figure*}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{matched_effects.pdf}
+\caption{400条评分下的结构预算匹配诊断。完整方法减去对照，单位为百分点；误差线为逐项95\%配对$t$置信区间，未进行多重校正。实心点表示在全部10项主要比较（包含普通教师替换）中经Holm校正后$p<0.05$；空心点表示未达该标准。}
+\label{fig:cora-teacher-matched}
+\end{figure*}

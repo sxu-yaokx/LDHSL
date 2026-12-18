@@ -1,0 +1,44 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Cora-T审计验证集均值及逐项95\% $t$置信区间（\%）。Cora-T使用10个划分均值，Cora-N使用同一官方划分上的30次初始化；区间并非新的独立测试保证。}
+\begin{tabular}{lcc}
+\toprule
+设置 & Accuracy [95\% CI] & Macro-F1 [95\% CI] \\
+\midrule
+Full (LLM + ridge) & 80.85 [78.87, 82.84] & 78.31 [76.25, 80.38] \\
+HGNN & 79.91 [78.00, 81.83] & 77.40 [75.39, 79.40] \\
+Direct LLM & 80.14 [78.19, 82.09] & 77.77 [75.48, 80.06] \\
+LLM + kNN & 81.00 [78.76, 83.24] & 78.58 [76.28, 80.88] \\
+LLM + ExtraTrees & 80.08 [78.14, 82.02] & 77.64 [75.80, 79.47] \\
+Random teacher & 80.27 [78.26, 82.27] & 77.67 [75.76, 79.59] \\
+Cosine teacher & 80.27 [78.41, 82.13] & 77.60 [75.96, 79.24] \\
+Binary weights & 80.62 [78.43, 82.81] & 77.90 [75.63, 80.16] \\
+Random weights (matched) & 80.59 [78.66, 82.51] & 78.02 [76.07, 79.96] \\
+Mean weights (matched) & 80.63 [78.79, 82.47] & 78.07 [76.12, 80.01] \\
+BM25 teacher & 79.77 [77.88, 81.65] & 77.27 [75.31, 79.23] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Cora-N审计验证集均值及逐项95\% $t$置信区间（\%）。Cora-T使用10个划分均值，Cora-N使用同一官方划分上的30次初始化；区间并非新的独立测试保证。}
+\begin{tabular}{lcc}
+\toprule
+设置 & Accuracy [95\% CI] & Macro-F1 [95\% CI] \\
+\midrule
+Full (LLM + ridge) & 78.49 [78.11, 78.86] & 77.10 [76.69, 77.52] \\
+HGNN & 79.00 [78.60, 79.40] & 77.68 [77.25, 78.11] \\
+Direct LLM & 79.01 [78.61, 79.41] & 77.69 [77.25, 78.13] \\
+LLM + kNN & 78.54 [78.15, 78.93] & 77.15 [76.73, 77.57] \\
+LLM + ExtraTrees & 78.53 [78.19, 78.86] & 77.14 [76.76, 77.53] \\
+Random teacher & 78.32 [78.02, 78.62] & 77.02 [76.70, 77.35] \\
+Cosine teacher & 78.69 [78.33, 79.05] & 77.37 [76.98, 77.76] \\
+Binary weights & 76.05 [75.92, 76.17] & 75.19 [75.08, 75.30] \\
+Random weights (matched) & 78.48 [78.10, 78.86] & 77.11 [76.69, 77.54] \\
+Mean weights (matched) & 78.45 [78.06, 78.83] & 77.07 [76.65, 77.50] \\
+\bottomrule
+\end{tabular}
+\end{table}

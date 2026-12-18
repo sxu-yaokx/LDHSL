@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{独立的固定工作量成本基准。CPU各阶段预热1次后重复7次，报告中位毫秒数。GPU每次先预热5步，再测量20步，使用3组配对初始化，共60次训练步/前向；报告时延中位数和三次重复中的最大已分配显存峰值。两种结构使用同一FixedStructureHGNN及未裁剪的完整候选数组，零权重关联也保留，因此不是不同稀疏实现间的速度比较。}
+\begin{tabular}{llrrrrrrr}
+\toprule
+数据集 & 设置 & Ridge拟合(ms) & 全量预测(ms) & 赋权(ms) & 训练步(ms) & 前向(ms) & 训练峰值(MiB) & 推理峰值(MiB) \\
+\midrule
+Cora-T & HGNN binary & -- & -- & -- & 6.756 & 2.864 & 25.84 & 25.39 \\
+Cora-T & Full & 0.370 & 0.690 & 506.223 & 6.739 & 2.883 & 25.84 & 25.39 \\
+\midrule
+Cora-N & HGNN binary & -- & -- & -- & 7.301 & 3.147 & 62.48 & 57.86 \\
+Cora-N & Full & 0.370 & 0.659 & 479.229 & 7.172 & 3.114 & 62.48 & 57.86 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,20 @@
+% Generated only from the new independent-control protocol. Requires booktabs.
+\begin{table}[t]
+\centering
+\caption{等预算结构搜索下的独立相似度对照（Accuracy，\%）。}
+\label{tab:independent-cosine}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrr}
+\toprule
+Method & Cora-T & Cora-N \\
+\midrule
+Cosine-HGNN & $\underline{82.65 \pm 0.93}$ & $\underline{82.18 \pm 0.24}$ \\
+Full & $\mathbf{82.81 \pm 1.00}$ & $\mathbf{82.25 \pm 0.19}$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+\begin{minipage}{0.98\linewidth}\footnotesize
+报告30次配对运行的均值$\pm$总体标准差（ddof=0）。T/N分别表示有原始文本和无原始文本。粗体和下划线分别表示最优和次优均值，按未舍入均值排序；数值相等时并列标记。两方法均使用本次12组结构配置的验证集选参结果，不混入历史最佳测试数值。等预算仅指本次结构搜索；共享骨干配置沿用历史设置，测试数据并非此前未接触的独立留出集。
+\end{minipage}
+\end{table}

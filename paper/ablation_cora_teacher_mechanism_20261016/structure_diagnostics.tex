@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\small
+\caption{400条评分下的结构诊断：新增关联数量及新增权重总和的运行级均值与总体标准差。打乱组先对5次排列求均值。权重总和不是归一化传播强度；逐超边匹配的严格不变量由冻结准备阶段核验。}
+\label{tab:cora-teacher-structure}
+\begin{tabular}{lllrr}
+\toprule
+数据集 & 模式 & 教师 & 新增数量 & 新增权重总和 \\
+\midrule
+Cora-T & normal & HGNN & $0.00 \pm 0.00$ & $0.00 \pm 0.00$ \\
+Cora-T & normal & LLM + ridge & $4606.00 \pm 0.00$ & $2614.04 \pm 0.00$ \\
+Cora-T & normal & Stratified shuffle & $5414.20 \pm 0.00$ & $2829.59 \pm 0.00$ \\
+Cora-T & normal & Cosine teacher & $5261.00 \pm 0.00$ & $3318.68 \pm 0.00$ \\
+Cora-T & normal & BM25 teacher & $3877.00 \pm 0.00$ & $1989.73 \pm 0.00$ \\
+Cora-T & matched & LLM + ridge & $4606.00 \pm 0.00$ & $2614.04 \pm 0.00$ \\
+Cora-T & matched & Stratified shuffle & $4606.00 \pm 0.00$ & $2614.04 \pm 0.00$ \\
+Cora-T & matched & Cosine teacher & $4606.00 \pm 0.00$ & $2614.04 \pm 0.00$ \\
+Cora-T & matched & BM25 teacher & $4606.00 \pm 0.00$ & $2614.04 \pm 0.00$ \\
+Cora-N & normal & HGNN & $0.00 \pm 0.00$ & $0.00 \pm 0.00$ \\
+Cora-N & normal & LLM + ridge & $4558.00 \pm 0.00$ & $151.92 \pm 0.00$ \\
+Cora-N & normal & Stratified shuffle & $5180.00 \pm 0.00$ & $138.29 \pm 0.00$ \\
+Cora-N & normal & Cosine teacher & $2728.00 \pm 0.00$ & $59.49 \pm 0.00$ \\
+Cora-N & matched & LLM + ridge & $4558.00 \pm 0.00$ & $151.92 \pm 0.00$ \\
+Cora-N & matched & Stratified shuffle & $4558.00 \pm 0.00$ & $151.92 \pm 0.00$ \\
+Cora-N & matched & Cosine teacher & $4558.00 \pm 0.00$ & $151.92 \pm 0.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}

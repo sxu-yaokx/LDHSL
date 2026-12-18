@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\caption{跨数据集结构赋权消融的审计准确率（\%）。}
+\label{tab:additional-mechanism}
+\begin{tabular}{lrrrr}
+\toprule
+设置 & CiteSeer-N & PubMed-T & PubMed-N & Coauthor-DBLP-N \\
+\midrule
+完整方法 & $71.17 \pm 0.83$ & $74.09 \pm 4.35$ & $72.85 \pm 0.95$ & $87.90 \pm 1.53$ \\
+HGNN & $71.30 \pm 1.05$ & $71.94 \pm 3.88$ & $73.26 \pm 0.71$ & $88.04 \pm 1.43$ \\
+二值权重 & $64.21 \pm 1.62$ & $73.73 \pm 4.00$ & $73.27 \pm 1.02$ & $84.58 \pm 1.85$ \\
+总量匹配随机权重 & $71.27 \pm 0.77$ & $73.91 \pm 4.33$ & $72.78 \pm 0.91$ & $87.96 \pm 1.39$ \\
+总量匹配均值权重 & $71.05 \pm 0.79$ & $74.09 \pm 4.36$ & $72.85 \pm 0.97$ & $87.88 \pm 1.56$ \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\par\begin{minipage}{\linewidth}\footnotesize 报告30次配对运行的审计准确率均值与总体标准差（非置信区间）。原训练集内部按类别固定划分80%用于拟合、20%用于检查点选择，原验证集仅用于所选检查点的一次审计；不读取原测试指标。PubMed-T/N各仅含12个检查点选择节点，应结合其选择噪声解释结果。随机与均值权重保留完整方法的关联位置并逐超边匹配新增总权重；二值权重不匹配总权重。数据与配置曾在历史实验中使用，本实验是冻结配置下的机制分析，而非全新独立留出评估。\end{minipage}
+\end{table}

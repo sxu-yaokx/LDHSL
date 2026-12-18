@@ -1,0 +1,25 @@
+% Generated from the same paired 30-run protocol. Requires booktabs.
+\begin{table}[t]
+\centering
+\caption{相同训练配置下的组件消融结果（Accuracy，\%）。}
+\label{tab:ablation}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Variant & Cora-T & Cora-N \\
+\midrule
+HGNN & $\underline{82.50 \pm 0.78}$ & $82.08 \pm 0.27$ \\
+Random & $82.48 \pm 0.84$ & $\underline{82.18 \pm 0.20}$ \\
+Shuffled & $82.43 \pm 1.10$ & $\underline{82.18 \pm 0.19}$ \\
+Direct & $82.47 \pm 0.78$ & $82.01 \pm 0.26$ \\
+Uniform & $82.44 \pm 1.02$ & $82.04 \pm 0.28$ \\
+\midrule
+Full & $\mathbf{82.63 \pm 0.96}$ & $\mathbf{82.24 \pm 0.21}$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+\begin{minipage}{0.98\linewidth}\footnotesize
+结果为30次配对运行的均值$\pm$标准差（ddof=0）。T/N分别表示有原始文本和无原始文本，粗体和下划线分别表示最高和次高均值；并列按报告精度标记。HGNN采用与Full相同的分类器配置。所有数值均来自本次配对协议，故与主实验表的结果可能不同。
+\end{minipage}
+\end{table}
